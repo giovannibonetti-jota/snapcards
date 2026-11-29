@@ -2,10 +2,11 @@ app [handle] { pf: platform "./platform/main.roc" }
 
 import pf.Pronto
 import Delivery
+import Rows
 
 Answer : { kind : Str, q : Str, p0 : Str, p1 : Try(Str, [Missing]), p2 : Try(Str, [Missing]), p3 : Try(Str, [Missing]), p4 : Try(Str, [Missing]) }
 
-Draft : { pin_q : Str, address_q : Str, line1 : Str, pin_latitude : Str, pin_longitude : Str, search_q : Str }
+Draft : Rows.DeliveryDraft
 
 Input : {
     context : {
