@@ -14,6 +14,11 @@ slsa = false
 github_attestations = false
 slsa = false
 
+[env]
+# The fork's omnishell CUE module (giovannibonetti-jota/omnishell, roc-0.1:
+# terminal.cue ships roc-cell.js) is on ghcr.io; only that module resolves there.
+CUE_REGISTRY = "github.com/bonisoft3/omnishell=ghcr.io/giovannibonetti-jota/cue,registry.cue.works"
+
 [tools]
 'github:FiloSottile/mkcert' = 'v1.4.4'
 'github:bonisoft3/bayt' = '0.73.4'
