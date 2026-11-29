@@ -2435,7 +2435,7 @@
     {"path":"shell/shared/chrome.css","token":"--snapcards-surface-muted"}
   ],
   "artifact": [
-    {"path":"program.cue","sha256":"da121abf2a22c61d72d28d72d84f80071bb5a955db79fb20e9fb6ffc9e4cc98d","derived":false},
+    {"path":"program.cue","sha256":"da3398b08e4128c28f827a77ab7728904eb607c67c4c3b36d650961f7fe7dbac","derived":false},
     {"path":"seed.cue","sha256":"bb16fb82dc3e82232417e706acdf96532ad377ff1b3fdfee4c4aac61dea7ddc8","derived":false},
     {"path":"DESIGN.md","sha256":"c3720a46a4974c2fb242a6aabd63b4a6bd3b6cfec43fa27c2b8f316f131646ac","derived":false},
     {"path":"ir.html","sha256":"68aa924fb830ae7dd2b74d29beaf5f910761de95306e614cc8636ada81a8a744","derived":false},
@@ -8277,6 +8277,7 @@
     {"file":"shell/shared/fonts/dm-sans-latin-ext-wght-normal.woff2","target":"/srv/shell/shared/fonts/dm-sans-latin-ext-wght-normal.woff2"},
     {"file":"shell/shared/fonts/dm-sans-latin-ext-wght-italic.woff2","target":"/srv/shell/shared/fonts/dm-sans-latin-ext-wght-italic.woff2"},
     {"file":"shell/shared/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2","target":"/srv/shell/shared/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2"},
+    {"file":"shell/handlers/roc-cells.wasm","target":"/srv/shell/handlers/roc-cells.wasm"},
     {"file":"brief.md","target":"/srv/docs/brief.md"},
     {"file":"brief.html","target":"/srv/docs/brief.html"},
     {"file":"journal.html","target":"/srv/docs/journal.html"},
