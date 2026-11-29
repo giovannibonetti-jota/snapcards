@@ -175,41 +175,41 @@ checksum = "sha256:7674d94a6f62e66bbb0c0b95d5398591e160e7a93317dbad2696106bd7e12
 url = "https://github.com/giovannibonetti-jota/omnishell/releases/download/0.38.3-roc.2/omnishell-windows-x64.tar.gz"
 
 [[tools."github:bonisoft3/pronto"]]
-version = "1.19.9-roc.2"
+version = "1.19.9-roc.3"
 backend = "github:bonisoft3/pronto"
-specifiers = ["1.19.9-roc.2"]
+specifiers = ["1.19.9-roc.3"]
 
 [tools."github:bonisoft3/pronto"."platforms.linux-arm64"]
-checksum = "sha256:c8fa367dd70f6edbb758362f48d6047c5d6e96d943b9ec201e3d7ce0482b455b"
-url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.2/pronto-linux-arm64.tar.gz"
+checksum = "sha256:e0127aa0d11bcef257ebafbba81f39e8a71ead32c5437f8867f1808e5f2cbb37"
+url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.3/pronto-linux-arm64.tar.gz"
 
 [tools."github:bonisoft3/pronto"."platforms.linux-arm64-musl"]
-checksum = "sha256:c8fa367dd70f6edbb758362f48d6047c5d6e96d943b9ec201e3d7ce0482b455b"
-url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.2/pronto-linux-arm64.tar.gz"
+checksum = "sha256:e0127aa0d11bcef257ebafbba81f39e8a71ead32c5437f8867f1808e5f2cbb37"
+url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.3/pronto-linux-arm64.tar.gz"
 
 [tools."github:bonisoft3/pronto"."platforms.linux-x64"]
-checksum = "sha256:c8fa367dd70f6edbb758362f48d6047c5d6e96d943b9ec201e3d7ce0482b455b"
-url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.2/pronto-linux-x64.tar.gz"
+checksum = "sha256:e0127aa0d11bcef257ebafbba81f39e8a71ead32c5437f8867f1808e5f2cbb37"
+url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.3/pronto-linux-x64.tar.gz"
 
 [tools."github:bonisoft3/pronto"."platforms.linux-x64-musl"]
-checksum = "sha256:c8fa367dd70f6edbb758362f48d6047c5d6e96d943b9ec201e3d7ce0482b455b"
-url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.2/pronto-linux-x64.tar.gz"
+checksum = "sha256:e0127aa0d11bcef257ebafbba81f39e8a71ead32c5437f8867f1808e5f2cbb37"
+url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.3/pronto-linux-x64.tar.gz"
 
 [tools."github:bonisoft3/pronto"."platforms.macos-arm64"]
-checksum = "sha256:c8fa367dd70f6edbb758362f48d6047c5d6e96d943b9ec201e3d7ce0482b455b"
-url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.2/pronto-macos-arm64.tar.gz"
+checksum = "sha256:e0127aa0d11bcef257ebafbba81f39e8a71ead32c5437f8867f1808e5f2cbb37"
+url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.3/pronto-macos-arm64.tar.gz"
 
 [tools."github:bonisoft3/pronto"."platforms.macos-x64"]
-checksum = "sha256:c8fa367dd70f6edbb758362f48d6047c5d6e96d943b9ec201e3d7ce0482b455b"
-url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.2/pronto-macos-x64.tar.gz"
+checksum = "sha256:e0127aa0d11bcef257ebafbba81f39e8a71ead32c5437f8867f1808e5f2cbb37"
+url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.3/pronto-macos-x64.tar.gz"
 
 [tools."github:bonisoft3/pronto"."platforms.windows-arm64"]
-checksum = "sha256:c8fa367dd70f6edbb758362f48d6047c5d6e96d943b9ec201e3d7ce0482b455b"
-url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.2/pronto-windows-arm64.tar.gz"
+checksum = "sha256:e0127aa0d11bcef257ebafbba81f39e8a71ead32c5437f8867f1808e5f2cbb37"
+url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.3/pronto-windows-arm64.tar.gz"
 
 [tools."github:bonisoft3/pronto"."platforms.windows-x64"]
-checksum = "sha256:c8fa367dd70f6edbb758362f48d6047c5d6e96d943b9ec201e3d7ce0482b455b"
-url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.2/pronto-windows-x64.tar.gz"
+checksum = "sha256:e0127aa0d11bcef257ebafbba81f39e8a71ead32c5437f8867f1808e5f2cbb37"
+url = "https://github.com/giovannibonetti-jota/pronto/releases/download/1.19.9-roc.3/pronto-windows-x64.tar.gz"
 
 [[tools."github:bonisoft3/sayt"]]
 version = "0.49.2"
