@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { path: snapcards }
+        with: { path: snapcards, fetch-depth: 0 }
       - uses: actions/checkout@v4
         with: { repository: giovannibonetti-jota/pronto, ref: roc-0.1, path: pronto }
       - uses: actions/checkout@v4
@@ -48,3 +48,8 @@ jobs:
         run: |
           deno test --no-config --import-map ../imports.json --allow-read --no-lock tests/handlers.test.ts tests/delivery_handlers.test.ts tests/localize_content.test.ts
           deno test -A --no-check --no-config --import-map ../imports.json --no-lock tests/legacy-generation.test.js
+      # Each Roc handler answers every input the schema admits as the Jessie
+      # it replaced on main does.
+      - name: Equivalent to main's Jessie
+        working-directory: omnishell
+        run: deno run -A --node-modules-dir=auto check-battery.ts ../snapcards --against origin/main
