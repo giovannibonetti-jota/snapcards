@@ -1602,11 +1602,11 @@ optional:
       type: string
 read:
   card_art: lazy
+  card_translation: lazy
   deck_level: lazy
   deck_progress: lazy
-  flashcard: lazy
   deck_stats: lazy
-  card_translation: lazy
+  flashcard: lazy
   generation_draft: lazy
 seed:
   play_session:

@@ -77,20 +77,6 @@ services:
     profiles:
     - ci
     scale: 1
-  served:
-    extends:
-      file: ./compose.served.yaml
-      service: snapcards-served
-    profiles:
-    - served
-    scale: 1
-  render:
-    extends:
-      file: ./compose.render.yaml
-      service: snapcards-render
-    profiles:
-    - render
-    scale: 1
   check-acceptance:
     extends:
       file: ./compose.check-acceptance.yaml
@@ -140,55 +126,6 @@ services:
     profiles:
     - caddy
     scale: 1
-  checkout-simulator:
-    extends:
-      file: ./compose.checkout-simulator.yaml
-      service: snapcards-checkout-simulator
-    profiles:
-    - checkout-simulator
-    scale: 1
-  prodigi-simulator:
-    extends:
-      file: ./compose.prodigi-simulator.yaml
-      service: snapcards-prodigi-simulator
-    profiles:
-    - prodigi-simulator
-    scale: 1
-  cloudprinter-simulator:
-    extends:
-      file: ./compose.cloudprinter-simulator.yaml
-      service: snapcards-cloudprinter-simulator
-    profiles:
-    - cloudprinter-simulator
-    scale: 1
-  mail-simulator:
-    extends:
-      file: ./compose.mail-simulator.yaml
-      service: snapcards-mail-simulator
-    profiles:
-    - mail-simulator
-    scale: 1
-  seed-blobs:
-    extends:
-      file: ./compose.seed-blobs.yaml
-      service: snapcards-seed-blobs
-    profiles:
-    - seed-blobs
-    scale: 1
-  smollm3:
-    extends:
-      file: ./compose.smollm3.yaml
-      service: snapcards-smollm3
-    profiles:
-    - smollm3
-    scale: 1
-  diffusion:
-    extends:
-      file: ./compose.diffusion.yaml
-      service: snapcards-diffusion
-    profiles:
-    - diffusion
-    scale: 1
   tsbifrost:
     extends:
       file: ./compose.tsbifrost.yaml
@@ -196,12 +133,12 @@ services:
     profiles:
     - tsbifrost
     scale: 1
-  mailpit:
+  checkout-simulator:
     extends:
-      file: ./compose.mailpit.yaml
-      service: snapcards-mailpit
+      file: ./compose.checkout-simulator.yaml
+      service: snapcards-checkout-simulator
     profiles:
-    - mailpit
+    - checkout-simulator
     scale: 1
   database:
     extends:
@@ -210,12 +147,26 @@ services:
     profiles:
     - database
     scale: 1
+  prodigi-simulator:
+    extends:
+      file: ./compose.prodigi-simulator.yaml
+      service: snapcards-prodigi-simulator
+    profiles:
+    - prodigi-simulator
+    scale: 1
   migrate:
     extends:
       file: ./compose.migrate.yaml
       service: snapcards-migrate
     profiles:
     - migrate
+    scale: 1
+  cloudprinter-simulator:
+    extends:
+      file: ./compose.cloudprinter-simulator.yaml
+      service: snapcards-cloudprinter-simulator
+    profiles:
+    - cloudprinter-simulator
     scale: 1
   airlock-upgrade:
     extends:
@@ -224,6 +175,13 @@ services:
     profiles:
     - airlock-upgrade
     scale: 1
+  mail-simulator:
+    extends:
+      file: ./compose.mail-simulator.yaml
+      service: snapcards-mail-simulator
+    profiles:
+    - mail-simulator
+    scale: 1
   timer-check:
     extends:
       file: ./compose.timer-check.yaml
@@ -231,12 +189,12 @@ services:
     profiles:
     - timer-check
     scale: 1
-  crud:
+  served:
     extends:
-      file: ./compose.crud.yaml
-      service: snapcards-crud
+      file: ./compose.served.yaml
+      service: snapcards-served
     profiles:
-    - crud
+    - served
     scale: 1
   auth:
     extends:
@@ -244,6 +202,90 @@ services:
       service: snapcards-auth
     profiles:
     - auth
+    scale: 1
+  seed-blobs:
+    extends:
+      file: ./compose.seed-blobs.yaml
+      service: snapcards-seed-blobs
+    profiles:
+    - seed-blobs
+    scale: 1
+  mesh-events:
+    extends:
+      file: ./compose.mesh-events.yaml
+      service: snapcards-mesh-events
+    profiles:
+    - mesh-events
+    scale: 1
+  render:
+    extends:
+      file: ./compose.render.yaml
+      service: snapcards-render
+    profiles:
+    - render
+    scale: 1
+  conduit:
+    extends:
+      file: ./compose.conduit.yaml
+      service: snapcards-conduit
+    profiles:
+    - conduit
+    scale: 1
+  smollm3:
+    extends:
+      file: ./compose.smollm3.yaml
+      service: snapcards-smollm3
+    profiles:
+    - smollm3
+    scale: 1
+  ticker:
+    extends:
+      file: ./compose.ticker.yaml
+      service: snapcards-ticker
+    profiles:
+    - ticker
+    scale: 1
+  diffusion:
+    extends:
+      file: ./compose.diffusion.yaml
+      service: snapcards-diffusion
+    profiles:
+    - diffusion
+    scale: 1
+  clock:
+    extends:
+      file: ./compose.clock.yaml
+      service: snapcards-clock
+    profiles:
+    - clock
+    scale: 1
+  airlock:
+    extends:
+      file: ./compose.airlock.yaml
+      service: snapcards-airlock
+    profiles:
+    - airlock
+    scale: 1
+  mailpit:
+    extends:
+      file: ./compose.mailpit.yaml
+      service: snapcards-mailpit
+    profiles:
+    - mailpit
+    scale: 1
+  airlock-mesh:
+    extends:
+      file: ./compose.airlock-mesh.yaml
+      service: snapcards-airlock-mesh
+    profiles:
+    - airlock-mesh
+    scale: 1
+  crud:
+    extends:
+      file: ./compose.crud.yaml
+      service: snapcards-crud
+    profiles:
+    - crud
     scale: 1
   electric:
     extends:
@@ -258,20 +300,6 @@ services:
       service: snapcards-redis
     profiles:
     - redis
-    scale: 1
-  mesh-events:
-    extends:
-      file: ./compose.mesh-events.yaml
-      service: snapcards-mesh-events
-    profiles:
-    - mesh-events
-    scale: 1
-  conduit:
-    extends:
-      file: ./compose.conduit.yaml
-      service: snapcards-conduit
-    profiles:
-    - conduit
     scale: 1
   rclone-s3:
     extends:
@@ -293,32 +321,4 @@ services:
       service: snapcards-transform
     profiles:
     - transform
-    scale: 1
-  ticker:
-    extends:
-      file: ./compose.ticker.yaml
-      service: snapcards-ticker
-    profiles:
-    - ticker
-    scale: 1
-  clock:
-    extends:
-      file: ./compose.clock.yaml
-      service: snapcards-clock
-    profiles:
-    - clock
-    scale: 1
-  airlock:
-    extends:
-      file: ./compose.airlock.yaml
-      service: snapcards-airlock
-    profiles:
-    - airlock
-    scale: 1
-  airlock-mesh:
-    extends:
-      file: ./compose.airlock-mesh.yaml
-      service: snapcards-airlock-mesh
-    profiles:
-    - airlock-mesh
     scale: 1
