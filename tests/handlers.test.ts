@@ -2,6 +2,7 @@ import { deepStrictEqual } from "node:assert/strict";
 import { machineAttribute, screenMarkup } from "./screen-markup.js";
 // Unit tests for Snapcards Jessie handlers (Cortex local-handler folds over deck_press)
 import { Statechart } from "@bonisoft3/omnishell/interpreter/statechart.js";
+import { leaf } from "./leaf.js";
 
 // The assertions below state a leaf's world and its event side by side; the
 // leaf itself takes them as XState's one argument.
@@ -56,7 +57,7 @@ const bothSeats = (handler: Step): any => (state: unknown, event: { type: string
   return { ...card, updates: [...card.updates, ...fold(state, { ...event, from: "translation-asks" }, ...rest).updates] };
 };
 const load = async (name: string): Promise<Handler> =>
-  chained(positional((0, eval)(await Deno.readTextFile(new URL(`../shell/handlers/${name}.js`, import.meta.url)))));
+  chained(positional(await leaf(`shell/handlers/${name}.js`)));
 
 // One device's key and the two text slots create_set mints with it.
 const KEY = "0123456789abcdef";
@@ -1824,7 +1825,7 @@ Deno.test("the form's chart: an edit waits for a running deck and sends an ended
 
 // A modified Tab is a reader leaving backwards or switching away, and a "done" form went idle for it.
 Deno.test("a chart's guards read the event as the control holds it", async () => {
-  const guard = async (name: string) => positional((0, eval)(await Deno.readTextFile(new URL(`../shell/handlers/${name}.js`, import.meta.url))));
+  const guard = async (name: string) => positional(await leaf(`shell/handlers/${name}.js`));
   const tabFill = await guard("tab-fill");
   const params = { key: "Tab", value: "" };
   assertEquals(tabFill({}, { key: "Tab", value: " " }, params), true);

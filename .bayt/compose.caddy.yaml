@@ -320,6 +320,9 @@ services:
         path: ../shell/shared/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2
         target: /srv/shell/shared/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2
       - action: rebuild
+        path: ../shell/handlers/roc-cells.wasm
+        target: /srv/shell/handlers/roc-cells.wasm
+      - action: rebuild
         path: ../brief.md
         target: /srv/docs/brief.md
       - action: rebuild

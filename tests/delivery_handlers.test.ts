@@ -1,3 +1,4 @@
+import { leaf } from "./leaf.js";
 // The assertions below state a leaf's world and its event side by side; the
 // leaf itself takes them as XState's one argument.
 // deno-lint-ignore no-explicit-any
@@ -6,7 +7,9 @@ const positional = (leaf: any) => (state: any, event?: any, ...rest: any[]) => l
 // offer moves only what it names, and an answer to a question no longer asked
 // never reaches the screen.
 const assertEquals = (actual: unknown, expected: unknown, what = "") => {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+  // Key order is no part of a row: a Roc cell encodes a record's keys sorted.
+  const canonical = (v: unknown): string => JSON.stringify(v, (_, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : x);
+  if (canonical(actual) !== canonical(expected)) {
     throw new Error(`${what} expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
   }
 };
@@ -23,7 +26,7 @@ type Row = Record<string, string>;
 type Update = { op: string; entity?: string; id: string; row?: Row };
 type Handler = (state: { rows: Record<string, Row[]> }, event: Record<string, unknown>) => { updates: Update[] };
 const load = async (name: string): Promise<Handler> =>
-  positional((0, eval)(await Deno.readTextFile(new URL(`../shell/handlers/${name}.js`, import.meta.url))));
+  positional(await leaf(`shell/handlers/${name}.js`));
 const found = await load("delivery_found");
 const pin = await load("delivery_pin");
 const accept = await load("delivery_accept");
@@ -205,7 +208,7 @@ Deno.test("turning the position off forgets it, takes away a pin that was it, an
 });
 
 Deno.test("a search asked with the position on carries it, after a tab", async () => {
-  const submitted = positional((0, eval)(await Deno.readTextFile(new URL("../shell/handlers/delivery_submitted.js", import.meta.url)))) as (state: { items: Row[] }) => string;
+  const submitted = positional(await leaf("shell/handlers/delivery_submitted.js")) as (state: { items: Row[] }) => string;
   assertEquals(submitted({ items: [draft({ text: "rua augusta", near: "-23.1,-46.2" })] }), "rua augusta\t-23.1,-46.2");
   assertEquals(submitted({ items: [draft({ text: "rua augusta", near: "" })] }), "rua augusta");
 });
@@ -329,9 +332,9 @@ Deno.test("applying the pin's offer withdraws the question about the fields it r
   if (patch.row!.line1 !== "Rua Haddock Lobo, 595") throw new Error("The offer did not fill the fields");
   if (patch.row!.address_q !== "") throw new Error("The old address question stayed, and its offer would come back");
   // The fold, given what the patch leaves, offers nothing about the old fields.
-  const answer = { kind: "address", q: "rua augusta 1508", p0: FIELDS.map((f) => place()[f]).join("\t") };
+  const memo = answer("address", "rua augusta 1508", [place()]);
   const fold = await offers(
-    { rows: { delivery_draft: [draft({ ...patch.row!, pin_latitude: "-23.560000", pin_longitude: "-46.660000" })], place_answer: [answer], place_suggestion: [{ id: "address", ...place() }] } },
+    { rows: { delivery_draft: [draft({ ...patch.row!, pin_latitude: "-23.560000", pin_longitude: "-46.660000" })], place_answer: [memo], place_suggestion: [{ id: "address", ...place() }] } },
     { type: "mutation" },
   );
   if (!fold.updates.some((u) => u.op === "delete" && u.id === "address")) throw new Error("The stale address offer stayed on screen");

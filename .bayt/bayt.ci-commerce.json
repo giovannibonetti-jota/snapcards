@@ -889,6 +889,7 @@
           "shell/shared/fonts/dm-sans-latin-ext-wght-normal.woff2",
           "shell/shared/fonts/dm-sans-latin-ext-wght-italic.woff2",
           "shell/shared/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2",
+          "shell/handlers/roc-cells.wasm",
           "brief.md",
           "brief.html",
           "journal.html",
@@ -1065,6 +1066,7 @@
           "shell/shared/fonts/dm-sans-latin-ext-wght-normal.woff2",
           "shell/shared/fonts/dm-sans-latin-ext-wght-italic.woff2",
           "shell/shared/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2",
+          "shell/handlers/roc-cells.wasm",
           "shell/favicon.svg",
           "shell/tag.html"
         ],

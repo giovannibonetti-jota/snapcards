@@ -51,6 +51,7 @@ for (const status of ["generating", "done", "partial", "failed"]) for (const sce
         if (path.endsWith("generate.css")) return Promise.resolve(new Response(""));
         const name = handlers.find((item) => path.endsWith(`${item}.js`));
         if (name) return Promise.resolve(new Response(sources[name]));
+        if (path.endsWith("/roc-cells.wasm")) return Deno.readFile(new URL("../shell/handlers/roc-cells.wasm", import.meta.url)).then((b) => new Response(b));
         throw new Error(`unexpected fetch ${path}`);
       };
       const route = { screen: "generate", files: { html: "generate.html", css: "generate.css", handlers: handlers.map((name) => `${name}.js`) }, states: ["populated"] };

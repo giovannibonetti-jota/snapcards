@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
+import { leaf } from "./leaf.js";
 
 // The assertions below state a leaf's world and its event side by side; the
 // leaf itself takes them as XState's one argument.
 // deno-lint-ignore no-explicit-any
 const positional = (leaf: any) => (state: any, event?: any, ...rest: any[]) => leaf({ context: state, event }, ...rest);
 
-const localize = positional((0, eval)(await Deno.readTextFile(new URL("../shell/handlers/localize_content.js", import.meta.url))));
+const localize = positional(await leaf("shell/handlers/localize_content.js"));
 const translation = (lang: string, name: string, category: string) => ({ id: `deck:${lang}`, set_id: "deck", lang, name, category });
 const word = (card: string, lang: string, word: string) => ({ id: `${card}:${lang}`, card_id: card, set_id: "deck", lang, word });
 const fixture = () => ({

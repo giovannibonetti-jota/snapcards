@@ -1068,7 +1068,11 @@ _fontStatics: [for f in list.Concat([
 	watch:  true
 }]
 
-cluster: (pronto.#DefaultCluster & {"code": code, statics: list.Concat([terminal.surface.statics, _fontStatics])}).out
+// The bundle the Roc handlers run in, beside the modules that name it
+// (pronto's docs/roc.md).
+_rocStatics: [{file: "shell/handlers/roc-cells.wasm", target: "/srv/shell/handlers/roc-cells.wasm", watch: true}]
+
+cluster: (pronto.#DefaultCluster & {"code": code, statics: list.Concat([terminal.surface.statics, _fontStatics, _rocStatics])}).out
 terminal: (pronto.#DefaultTerminal & {"code": code}).out
 loop: (pronto.#DefaultLoop & {"code": code, "cluster": cluster, "terminal": terminal}).out
 

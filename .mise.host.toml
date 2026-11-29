@@ -1,3 +1,6 @@
+[env]
+CUE_REGISTRY = 'github.com/bonisoft3/pronto=ghcr.io/giovannibonetti-jota/cue,github.com/bonisoft3/omnishell=ghcr.io/giovannibonetti-jota/cue,registry.cue.works'
+
 [settings]
 github_attestations = false
 locked = true

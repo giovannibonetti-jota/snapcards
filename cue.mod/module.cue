@@ -24,11 +24,11 @@ deps: {
 		default: true
 	}
 	"github.com/bonisoft3/omnishell@v0": {
-		v:       "v0.38.2"
+		v:       "v0.38.3-roc.2"
 		default: true
 	}
 	"github.com/bonisoft3/pronto@v1": {
-		v:       "v1.19.9"
+		v:       "v1.19.9-roc.3"
 		default: true
 	}
 	"github.com/bonisoft3/sayt@v0": {

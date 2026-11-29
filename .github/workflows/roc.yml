@@ -1,0 +1,55 @@
+# The Roc handlers (shell/handlers/*.roc): their tests, and the committed
+# bundle against what pronto's roc-0.1 branch builds from them.
+name: roc
+
+on:
+  push:
+    branches: [roc-0.1]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: snapcards, fetch-depth: 0 }
+      - uses: actions/checkout@v4
+        with: { repository: giovannibonetti-jota/pronto, ref: roc-0.1, path: pronto }
+      - uses: actions/checkout@v4
+        with: { repository: giovannibonetti-jota/omnishell, ref: roc-0.1, path: omnishell }
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.7
+      - name: Install Roc 0.1.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/roc"
+          curl -fsSL https://github.com/roc-lang/roc/releases/download/0.1.0-RC2/roc-linux_x86_64-0.1.0-RC2.tar.gz | tar -xz -C "$RUNNER_TEMP/roc" --strip-components=1
+          echo "$RUNNER_TEMP/roc" >> "$GITHUB_PATH"
+      # Gitignored in omnishell; its release ships the built data-plane bundle.
+      - name: omnishell's mecha-client.js
+        run: curl -fsSL https://github.com/bonisoft3/omnishell/releases/download/v0.38.2/omnishell-linux-x64.tar.gz | tar -xz -C omnishell ./interpreter/vendor/mecha-client.js
+      - name: Import map
+        run: |
+          cat > imports.json <<JSON
+          {"imports": {
+            "@bonisoft3/pronto/": "./pronto/",
+            "@bonisoft3/omnishell/": "./omnishell/",
+            "@std/assert": "jsr:@std/assert@1.0.8",
+            "linkedom": "npm:linkedom@0.18.4"
+          }}
+          JSON
+      - name: The bundle is what pronto builds
+        working-directory: pronto
+        run: |
+          deno eval "import { rocCells } from './roc.ts'; await rocCells('$GITHUB_WORKSPACE/snapcards')"
+          git -C ../snapcards diff --exit-code -- shell/handlers
+      - name: Handler tests
+        working-directory: snapcards
+        run: |
+          deno test --no-config --import-map ../imports.json --allow-read --no-lock tests/handlers.test.ts tests/delivery_handlers.test.ts tests/localize_content.test.ts
+          deno test -A --no-check --no-config --import-map ../imports.json --no-lock tests/legacy-generation.test.js
+      # Each Roc handler answers every input the schema admits as the Jessie
+      # it replaced on main does.
+      - name: Equivalent to main's Jessie
+        working-directory: omnishell
+        run: deno run -A --node-modules-dir=auto check-battery.ts ../snapcards --against origin/main
