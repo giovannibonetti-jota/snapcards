@@ -4,7 +4,7 @@ import pf.Pronto
 import Delivery
 import Rows
 
-Answer : { kind : Str, q : Str, p0 : Str, p1 : Try(Str, [Missing]), p2 : Try(Str, [Missing]), p3 : Try(Str, [Missing]), p4 : Try(Str, [Missing]) }
+Answer : Rows.PlaceAnswer
 
 Draft : Rows.DeliveryDraft
 
@@ -71,7 +71,7 @@ same : Dict(Str, Str), Dict(Str, Str) -> Bool
 same = |a, b| List.all(Delivery.fields, |f| Dict.get(a, f) == Dict.get(b, f))
 
 places_of : Answer -> List(Dict(Str, Str))
-places_of = |answer| [answer.p0, answer.p1.ok_or(""), answer.p2.ok_or(""), answer.p3.ok_or(""), answer.p4.ok_or("")].keep_if(|p| p != "").map(Delivery.place_of)
+places_of = |answer| [answer.p0, answer.p1, answer.p2, answer.p3, answer.p4].keep_if(|p| p != "").map(Delivery.place_of)
 
 ## The fold that keeps the two reconciling offers true to the draft: `pin`,
 ## the street the memo found near the pin, and `address`, where the memo

@@ -332,9 +332,9 @@ Deno.test("applying the pin's offer withdraws the question about the fields it r
   if (patch.row!.line1 !== "Rua Haddock Lobo, 595") throw new Error("The offer did not fill the fields");
   if (patch.row!.address_q !== "") throw new Error("The old address question stayed, and its offer would come back");
   // The fold, given what the patch leaves, offers nothing about the old fields.
-  const answer = { kind: "address", q: "rua augusta 1508", p0: FIELDS.map((f) => place()[f]).join("\t") };
+  const memo = answer("address", "rua augusta 1508", [place()]);
   const fold = await offers(
-    { rows: { delivery_draft: [draft({ ...patch.row!, pin_latitude: "-23.560000", pin_longitude: "-46.660000" })], place_answer: [answer], place_suggestion: [{ id: "address", ...place() }] } },
+    { rows: { delivery_draft: [draft({ ...patch.row!, pin_latitude: "-23.560000", pin_longitude: "-46.660000" })], place_answer: [memo], place_suggestion: [{ id: "address", ...place() }] } },
     { type: "mutation" },
   );
   if (!fold.updates.some((u) => u.op === "delete" && u.id === "address")) throw new Error("The stale address offer stayed on screen");

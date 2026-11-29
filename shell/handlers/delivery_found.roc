@@ -2,8 +2,9 @@ app [handle] { pf: platform "./platform/main.roc" }
 
 import pf.Pronto
 import Delivery
+import Rows
 
-Answer : { kind : Str, q : Str, lang : Str, p0 : Str, p1 : Str, p2 : Str, p3 : Str, p4 : Str }
+Answer : Rows.PlaceAnswer
 
 Input : {
     context : {
