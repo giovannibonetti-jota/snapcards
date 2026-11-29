@@ -77,7 +77,7 @@ Deno.test({ name: "a restored accepted Create finishes the same deck without res
       assert.equal(resumed.then.with.form.row.run, "run-7");
     }
     const completion = create(await world(), seat);
-    const capture = positional((0, eval)(await Deno.readTextFile(new URL("../shell/handlers/generation-input.js", import.meta.url))));
+    const capture = positional(await leaf("shell/handlers/generation-input.js"));
     const queued = [
       { id: "z-second-request", name: "Second request", created_at: "2026-11-03T12:00:01Z", deck: "second-deck" },
       { id: "a-third-request", name: "Third request", created_at: "2026-11-03T12:00:02Z", deck: "third-deck" },
