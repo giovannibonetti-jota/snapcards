@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { withBrowser } from "@bonisoft3/omnishell/interpreter/smoke-browser.js";
 import { FIXTURE_CARRIERS } from "@bonisoft3/omnishell/interpreter/fixture-types.js";
+import { leaf } from "./leaf.js";
 
 // The assertions below state a leaf's world and its event side by side; the
 // leaf itself takes them as XState's one argument.
@@ -112,7 +113,7 @@ Deno.test({ name: "a restored accepted Create finishes the same deck without res
 } });
 
 Deno.test("a retained form only adopts a real run while it still lacks one", async () => {
-  const guard = positional((0, eval)(await Deno.readTextFile(new URL("../shell/handlers/legacy-generation-run.js", import.meta.url))));
+  const guard = positional(await leaf("shell/handlers/legacy-generation-run.js"));
   const event = (value) => ({ type: "signal:legacy.run", value });
   assert.equal(guard({ items: [{ run: "" }] }, event("run-4")), true);
   assert.equal(guard({ items: [{ run: "" }] }, event("run-0")), false);
